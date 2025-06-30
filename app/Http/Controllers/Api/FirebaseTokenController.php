@@ -15,7 +15,7 @@ class FirebaseTokenController extends Controller
     public function updateFirebaseToken(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'token' => 'required|unique:firebase_tokens',
+            'token' => 'required',
             'device_id' => 'required',
         ]);
 
