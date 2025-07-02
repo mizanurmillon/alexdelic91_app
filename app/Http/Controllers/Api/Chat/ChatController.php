@@ -279,7 +279,7 @@ class ChatController extends Controller
             if ($participant) {
                 broadcast(new NotifyParticipant($participant, $chat));
 
-                if ($toUser->role = 'user') {
+                if ($toUser->role == 'user') {
                     $fcmService = new FCMCustomerService();
                     $fcmService->sendNotification(
                         $toUser->firebaseTokens->token,
