@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Banner\BannerController;
 use App\Http\Controllers\Api\BookingProvider\BookingProviderController;
+use App\Http\Controllers\Api\FCMTokenCheckController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,5 +36,9 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::get('/get/provider', 'getProviderBookings');
         Route::get('/get/provider/history', 'getProviderBookingsHistory');
         Route::get('/delete/provider/history', 'deleteProviderBookingsHistory');
+    });
+
+    Route::controller(FCMTokenCheckController::class)->prefix('fcm')->group(function () {
+        Route::get('/check-token', 'checkToken');
     });
 });
