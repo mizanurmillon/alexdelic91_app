@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Validator;
 class FirebaseTokenController extends Controller
 {
     use ApiResponse;
-    
+
     public function updateFirebaseToken(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -39,7 +39,7 @@ class FirebaseTokenController extends Controller
         } else {
             $firebaseToken = FirebaseToken::create([
                 'user_id' => $user->id,
-                'token' => $token, 
+                'token' => $token,
                 'device_id' => $device_id
             ]);
             return $this->success($firebaseToken, 'Token created successfully', 200);

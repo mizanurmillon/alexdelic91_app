@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('firebase_tokens', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('token')->unique();
+            $table->string('token');
             $table->string('device_id');
             $table->timestamps();
+
+            $table->unique(['user_id', 'device_id']);
         });
     }
 
