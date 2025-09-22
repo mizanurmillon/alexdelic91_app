@@ -3,6 +3,7 @@ namespace App\Services;
 use Kreait\Firebase\Factory;
 
 class FCMService{
+    
     protected $messaging;
 
     public function __construct()
@@ -35,3 +36,7 @@ class FCMService{
             //     'You have a new job post',
             //     ['job_post_id' => $jobpost->id]
             // );
+
+
+
+            
